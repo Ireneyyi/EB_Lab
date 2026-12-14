@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全聯 AI 系統｜概念網站模型</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F6FA;color:#13233F;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif}
+a{color:#0A4DA2}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.banner{background:#13233F;color:#fff;font-size:13px;padding:8px 24px;text-align:center}
+header.top{background:#fff;border-bottom:1px solid #DCE3EE}
+header.top .wrap{padding-top:12px;padding-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo b.m{width:40px;height:40px;border-radius:10px;background:#0A4DA2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav a{color:#13233F;text-decoration:none;font-size:15px;font-weight:500;padding:0 14px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:#E8EEF8;color:#0A4DA2}
+.nav a.on{background:#E8EEF8;color:#0A4DA2}
+main.wrap{padding:40px 24px 64px;display:flex;flex-direction:column;gap:32px}
+.eyebrow{font-size:14px;font-weight:700;color:#0A4DA2}
+h1{margin:8px 0 0;font-size:40px;font-weight:900;line-height:1.25}
+h2{margin:0;font-size:24px;font-weight:900}
+.sub{margin:8px 0 0;font-size:17px;color:#3B4863;max-width:800px;line-height:1.7}
+.muted{color:#56627A}
+.card{background:#fff;border:1px solid #DCE3EE;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.card p.d{margin:6px 0 0;font-size:15px;color:#56627A;line-height:1.7}
+.grid{display:grid;gap:16px}
+.g220{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g250{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g270{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.g340{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:20px}
+.kpi{background:#fff;border:1px solid #DCE3EE;border-radius:14px;padding:20px}
+.kpi .l{font-size:14px;color:#56627A}.kpi .v{font-size:32px;font-weight:900;margin-top:6px}.kpi .v small{font-size:16px;color:#56627A;font-weight:500}
+.btn{font-family:inherit;font-size:15px;font-weight:700;border-radius:10px;min-height:44px;padding:0 18px;cursor:pointer;border:1px solid #0A4DA2;background:#fff;color:#0A4DA2}
+.btn.p{background:#0A4DA2;color:#fff}.btn.ok{background:#E7F4EC;color:#1D6B3E;border-color:#1D6B3E}
+.btn:focus-visible,.sw:focus-visible,.acc:focus-visible,a:focus-visible,.fld:focus-visible{outline:3px solid #FFC629;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.arrow{display:flex;align-items:center;color:#9AA6BC;font-size:22px}
+.step{flex:1 1 200px;border:1px solid #E6EBF3;border-radius:12px;padding:16px}
+.step .n{font-size:13px;font-weight:700;color:#0A4DA2}.step .t{font-size:15px;margin-top:4px;line-height:1.6}
+.step.hl{border-color:#0A4DA2;background:#E8EEF8}
+.tbl{overflow-x:auto;border:1px solid #E6EBF3;border-radius:12px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #E6EBF3;vertical-align:middle;line-height:1.6}
+thead th{background:#F4F6FA;font-size:13px;color:#56627A;font-weight:700}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:none}
+.chip{font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;display:inline-block}
+.chip.g{background:#E7F4EC;color:#1D6B3E}.chip.y{background:#FFF3DC;color:#8A4B06}.chip.r{background:#FDE8E8;color:#A61B1B}
+.task{display:flex;flex-wrap:wrap;align-items:center;gap:16px;border:1px solid #E6EBF3;border-radius:12px;padding:16px 18px}
+.task .tm{min-width:60px;font-weight:700;color:#0A4DA2}.task .b{flex:999 1 320px;min-width:0}
+.task .b .tt{font-size:17px;font-weight:700}.task .b .w{font-size:14px;color:#56627A;margin-top:4px}
+.mod{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid #DCE3EE;border-radius:16px;padding:28px;text-decoration:none;color:#13233F}
+.mod:hover{box-shadow:0 8px 24px rgba(19,35,63,.12)}
+.mod .h{display:flex;justify-content:space-between;font-size:13px}.mod .h b{color:#0A4DA2}
+.mod .tt{font-size:24px;font-weight:700}.mod .ds{font-size:15px;line-height:1.7;color:#3B4863}.mod .go{font-weight:700;color:#0A4DA2}
+.fact{border:1px solid #DCE3EE;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.fact .big{font-size:34px;font-weight:900;color:#0A4DA2}.fact .tx{font-size:15px;line-height:1.7}.fact .src{font-size:12px;color:#56627A}
+.pref{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid #E6EBF3}
+.sw{width:56px;height:32px;border-radius:999px;border:none;cursor:pointer;position:relative;flex:none;padding:0}
+.sw i{position:absolute;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.acc{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:transparent;border:none;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;color:#13233F;text-align:left}
+.fld{font-family:inherit;font-size:15px;min-height:44px;border:1px solid #B9C4D6;border-radius:10px;padding:0 12px;background:#fff;color:#13233F;width:100%}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+.plan{border:2px solid #DCE3EE;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;background:#fff}
+.plan.sel{border-color:#0A4DA2;background:#F2F6FC}
+.bar{display:flex;align-items:center;gap:12px}.bar .n{width:110px;flex:none;font-size:14px}.bar .tr{flex:1;background:#E8EEF8;border-radius:6px;height:24px;min-width:0}.bar .tr div{height:24px;background:#0A4DA2;border-radius:6px}.bar .v{width:64px;text-align:right;font-weight:700;font-size:14px}
+.cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.note{font-size:14px;color:#3B4863;background:#F4F6FA;border-radius:10px;padding:14px 16px;line-height:1.7}
+footer.f{padding:32px 24px 48px;font-size:13px;color:#56627A;line-height:1.7}
+.phone{width:100%;max-width:300px;min-height:440px;border:8px solid #13233F;border-radius:28px;padding:14px;background:#fff}
+.ph-hd{font-size:12px;color:#56627A;text-align:center;margin-bottom:10px}
+.ph-sr{background:#F4F6FA;border-radius:999px;padding:9px 14px;font-size:13px;color:#56627A;margin-bottom:12px}
+.hero h1{font-size:52px}
+@media(max-width:700px){h1,.hero h1{font-size:32px}.mod .tt{font-size:20px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+var S={
+  done:{},approved:{},
+  on:{p1:true,p2:true,p3:false,p4:false,p5:true},open:{t1:true},
+  plan:'p2',range:'r7',sub:false,
+  f:{place:'home',name:'新品上市｜無糖綠茶',product:'無糖綠茶 600ml',headline:'清爽無負擔，新品首購限時優惠',orig:30,price:25,cta:'立即選購',aud:'經常購買飲料的族群',budget:800,days:30},
+  lang:'zh',size:'m',mode:'voice',step:0
+};
+var NAV=[['home','總覽'],['store','智慧門市'],['privacy','會員隱私中心'],['rmn','供應商廣告平台'],['agent','門市 AI 助理']];
+function esc(s){return String(s)}
+function header(p){
+  return '<div class="banner">課程提案模擬網站｜非全聯福利中心官方網站｜畫面中的營運數字皆為示意資料</div>'+
+  '<header class="top"><div class="wrap"><div class="logo"><b class="m">AI</b><div><div style="font-weight:900;font-size:18px">全聯 AI 系統</div><div style="font-size:12px;color:#56627A">Our new AI system · 概念模型</div></div></div>'+
+  '<nav class="nav" aria-label="主選單">'+NAV.map(function(n){return '<a href="#'+n[0]+'"'+(n[0]===p?' class="on" aria-current="page"':'')+'>'+n[1]+'</a>'}).join('')+'</nav></div></header>';
+}
+var FOOT='<div class="wrap"><footer class="f">本網站為「電子化實習」課程提案之概念模型，並非全聯福利中心之官方網站或產品。功能名稱、介面與示意數據皆為提案用途。</footer></div>';
+
+/* ---------- HOME ---------- */
+function home(){
+  var mods=[
+    ['store','01 解決現有問題','門市人員・店長','智慧門市營運中心','使用電子價卡、把銷售預測轉成具體任務、整合天氣與線上訂單資訊並應用在門市。'],
+    ['store','02 嘗試突破瓶頸','店長・總部','動態調整折扣','結合銷售歷史、庫存、商品效期與天氣建議價格，店長核准後自動更新電子價卡，取代手動換標籤。'],
+    ['privacy','01 解決現有問題','會員','會員隱私中心','會員自訂行銷設定、廣告採匿名分析、清楚定義使用條款、最小化資料蒐集，提升透明度與自主控制權。'],
+    ['rmn','02 嘗試突破瓶頸','供應商','供應商自助廣告平台（RMN）','自助式廣告管理、多種價格方案、用數據檢視廣告成效，讓不同規模的供應商都能參與零售媒體。'],
+    ['agent','03 增加全新功能','門市員工','門市 AI 助理（In-Store Agent）','多種語音、互動設計、超大字體選項與清楚的操作 SOP，降低不同年齡與國籍員工的操作負擔。']
+  ];
+  var facts=[
+    ['1,250 家','全聯於 2025 年 12 月宣布，3 年內全台全聯、大全聯門市全面導入電子標籤，預估投入 30～40 億元；大全聯青埔店約 4 萬顆，一般店型約 7,000～8,000 顆。','來源：聯合新聞網、科技新報（2025/12）'],
+    ['1,100 萬+','PX Pay 會員數，全聯定位為串聯會員、支付、AI 導購、小時達、分批取與全電商的 Super App；並規劃結合電子價卡生成店內導購地圖（尚在規劃階段）。','來源：NOWnews、聯合新聞網、數位時代（2026/07）'],
+    ['RMN 起步','全電商成立數據行銷顧問團隊、規劃推出供應商數據看板，並以去識別化消費資料搭配 App 與平台版位發展零售媒體；近一年合作供應商數成長 140%。','來源：數位時代、聯合新聞網、iThome（2026/07）'],
+    ['31.3%','截至 2025 年底，全聯 45 歲以上員工 9,994 人，占全體 31.3%，其中 379 人已滿 65 歲。零售業普遍面臨缺工，門市工具需對不同年齡層友善。','來源：天下雜誌'],
+    ['個資法修正','《個人資料保護法》114 年 11 月 11 日修正公布：主管機關改為個人資料保護委員會，並明定個資外洩時應通知當事人、達一定範圍應通報主管機關（施行日期由行政院定之）。','來源：全國法規資料庫、個資會籌備處'],
+    ['信任議題','2025 年全聯曾因貨架標價與結帳金額不符引發爭議；同年 11 月亦出現全支付疑似盜刷的社群討論（全支付表示未發生資料外洩）。價格正確與資料安全都是會員信任的關鍵。','來源：INSIDE、數位時代']
+  ];
+  return '<div class="wrap hero" style="padding-top:72px;padding-bottom:48px">'+
+  '<div style="display:inline-block;background:#FFC629;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px">如果換我們導入 AI…</div>'+
+  '<h1 style="margin:20px 0 16px;line-height:1.2;max-width:880px">讓門市更聰明，<br>讓會員與供應商更安心</h1>'+
+  '<p class="sub" style="font-size:20px;margin:0">我們的策略分三步：解決現有問題、嘗試突破瓶頸、增加全新功能。最終打造「智慧門市」，同時建立「對消費者及供應商的保障」。</p>'+
+  '<div class="row" style="margin-top:40px">'+
+  [['01','解決現有問題','改善實體門市、加強個資保護'],['02','嘗試突破瓶頸','動態調整折扣、降低中小型供應商參與 RMN 門檻'],['03','增加全新功能','In-Store Agent 門市 AI 助理']].map(function(x,i){return (i?'<div class="arrow" aria-hidden="true" style="font-size:28px">+</div>':'')+'<div class="kpi" style="flex:1 1 220px"><div style="font-size:13px;font-weight:700;color:#0A4DA2">'+x[0]+'</div><div style="font-size:20px;font-weight:700;margin-top:4px">'+x[1]+'</div><div style="font-size:14px;color:#56627A;margin-top:6px;line-height:1.6">'+x[2]+'</div></div>'}).join('')+
+  '</div></div>'+
+  '<div class="wrap" style="padding-bottom:64px"><h2 style="font-size:32px;margin-bottom:8px">系統模組</h2><p class="muted" style="margin:0 0 28px">點選任一模組，進入模擬畫面。</p><div class="grid g340">'+
+  mods.map(function(m){return '<a class="mod" href="#'+m[0]+'"><div class="h"><b>'+m[1]+'</b><span class="muted">'+m[2]+'</span></div><div class="tt">'+m[3]+'</div><div class="ds">'+m[4]+'</div><div class="go">進入模組 →</div></a>'}).join('')+'</div></div>'+
+  '<div style="background:#fff;border-top:1px solid #DCE3EE;border-bottom:1px solid #DCE3EE"><div class="wrap" style="padding-top:64px;padding-bottom:64px"><h2 style="font-size:32px;margin-bottom:8px">為什麼是現在：查證後的現況</h2><p class="muted" style="margin:0 0 32px">以下為公開報導與法規資料，作為本提案的設計依據。</p><div class="grid g270" style="gap:20px">'+
+  facts.map(function(f){return '<div class="fact"><div class="big">'+f[0]+'</div><div class="tx">'+f[1]+'</div><div class="src">'+f[2]+'</div></div>'}).join('')+'</div></div></div>';
+}
+
+/* ---------- STORE ---------- */
+function store(){
+  var tasks=[
+    ['t1','10:30','補貨：牛奶 936ml ×24 至冷藏 B3','預測 18–20 時需求較平日 +35%','早班 A'],
+    ['t2','13:00','端架調整：雨具、熱飲移至入口','明日午後降雨機率高','早班 B'],
+    ['t3','15:00','盤點：冷凍 F1 區 3 項疑似缺貨','銷售與庫存資料差異','中班 C'],
+    ['t4','16:30','揀貨支援：線上訂單尖峰','小時達、分批取預估訂單量','中班 D']
+  ];
+  var doneN=tasks.filter(function(t){return S.done[t[0]]}).length;
+  var disc=[['a1','鮮食便當（示意）','今日 22:00','18 個','距效期 4 小時、晚間銷速低於平日','$89','$65'],['a2','牛奶 936ml（示意）','2 天後','42 瓶','庫存高於預測需求 35%','$95','$79'],['a3','冰品家庭號（示意）','6 個月後','60 盒','未來 3 日降溫、降雨機率高','$129','$109']];
+  var pend=disc.filter(function(d){return !S.approved[d[0]]}).length;
+  var icon=function(p){return '<div style="width:44px;height:44px;flex:none;border-radius:10px;background:#E8EEF8;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A4DA2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg></div>'};
+  var info=[
+    [icon('<path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/><path d="M8 19v2M8 13v2M16 19v2M16 13v2"/>'),'天氣：明日午後降雨（示意）','建議將雨具、熱飲移至入口端架；調高火鍋料備貨。'],
+    [icon('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),'線上訂單：小時達 / 分批取','17:00–19:00 預估揀貨量為尖峰，建議提前排 1 位人力。'],
+    [icon('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),'店內導購地圖（規劃中）','電子價卡位置資料同步至 App，會員可搜尋商品所在貨架。']
+  ];
+  return '<main class="wrap">'+
+  '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px"><div><div class="eyebrow">01 解決現有問題 · 改善實體門市</div><h1>智慧門市營運中心</h1><p class="muted" style="margin:8px 0 0">示意門市：[門市名稱]　｜　店長視角</p></div><span class="chip g" style="font-size:14px;padding:8px 14px">價卡系統連線正常</span></div>'+
+  '<div class="grid g220"><div class="kpi"><div class="l">電子價卡已同步</div><div class="v">7,842 <small>/ 7,900 顆</small></div></div><div class="kpi"><div class="l">貨架價與 POS 價不一致</div><div class="v" style="color:#1D6B3E">0 <small>筆</small></div></div><div class="kpi"><div class="l">今日 AI 任務</div><div class="v">'+doneN+' <small>/ 4 已完成</small></div></div><div class="kpi"><div class="l">待核准的折扣建議</div><div class="v" style="color:#B45309">'+pend+' <small>項</small></div></div></div>'+
+  '<section class="card"><div><h2>轉預測為具體任務</h2><p class="d">AI 不只告訴你「明天會賣多少」，而是直接告訴你「現在該做什麼、在哪裡、做多少」。</p></div><div style="display:flex;flex-direction:column;gap:12px">'+
+  tasks.map(function(t){var d=S.done[t[0]];return '<div class="task" style="background:'+(d?'#F4F6FA':'#fff')+'"><div class="tm">'+t[1]+'</div><div class="b"><div class="tt">'+t[2]+'</div><div class="w">依據：'+t[3]+'</div></div><div style="font-size:14px;color:#3B4863">負責：'+t[4]+'</div><button class="btn '+(d?'ok':'p')+'" data-act="done" data-arg="'+t[0]+'">'+(d?'已完成 ✓':'標記完成')+'</button></div>'}).join('')+'</div></section>'+
+  '<section class="card" id="dynamic"><div><div class="eyebrow">02 嘗試突破瓶頸</div><h2 style="margin-top:4px">動態調整折扣</h2><p class="d">結合銷售歷史資料、庫存、商品期限、天氣等，進行價格的動態調整，並自動在電子價卡上更新。</p></div>'+
+  '<div class="row"><div class="step" style="border-style:dashed;background:#F8F9FB"><div class="n muted">過去</div><div class="t" style="font-weight:700;text-decoration:line-through;color:#56627A">店員手動更換價格標籤</div></div><div class="arrow" aria-hidden="true">→</div><div class="step"><div class="n">1. AI 建議</div><div class="t">銷售、庫存、效期、天氣</div></div><div class="arrow" aria-hidden="true">→</div><div class="step"><div class="n">2. 店長核准</div><div class="t">保留店長折扣彈性</div></div><div class="arrow" aria-hidden="true">→</div><div class="step hl"><div class="n">3. 自動同步</div><div class="t">電子價卡＝POS＝PX Pay</div></div></div>'+
+  '<div class="tbl"><table style="min-width:860px"><thead><tr><th>商品</th><th>效期</th><th>庫存</th><th>AI 判斷因素</th><th>建議價</th><th>動作</th></tr></thead><tbody>'+
+  disc.map(function(d){var a=S.approved[d[0]];return '<tr><th scope="row">'+d[1]+'</th><td>'+d[2]+'</td><td>'+d[3]+'</td><td>'+d[4]+'</td><td><s class="muted">'+d[5]+'</s> <b style="color:#B45309">'+d[6]+'</b></td><td><button class="btn '+(a?'ok':'p')+'" data-act="approve" data-arg="'+d[0]+'">'+(a?'已推送至價卡':'核准並更新價卡')+'</button></td></tr>'}).join('')+'</tbody></table></div>'+
+  '<div class="row" style="font-size:14px;color:#3B4863"><span class="note" style="padding:8px 12px">防護機制：單品折扣上限由總部設定</span><span class="note" style="padding:8px 12px">同一商品每日變價次數上限</span><span class="note" style="padding:8px 12px">變價紀錄全數留存、可追溯</span></div></section>'+
+  '<div class="cols"><section class="card" style="flex:1 1 480px;min-width:0"><div><h2>使用電子價卡</h2><p class="d">貨架價、POS 結帳價、App 價格即時比對，杜絕「標價與結帳不符」。</p></div><div class="tbl"><table style="min-width:460px"><thead><tr><th>貨架位置</th><th>價卡價</th><th>POS 價</th><th>狀態</th></tr></thead><tbody>'+
+  '<tr><th scope="row">冷藏 B3-02</th><td>$79</td><td>$79</td><td><span class="chip g">一致</span></td></tr><tr><th scope="row">乾貨 A7-11</th><td>$45</td><td>$45</td><td><span class="chip g">一致</span></td></tr><tr><th scope="row">日用 D2-05</th><td>$159</td><td>$159</td><td><span class="chip y">已自動修正</span></td></tr><tr><th scope="row">冷凍 F1-08</th><td>—</td><td>$109</td><td><span class="chip r">價卡離線</span></td></tr></tbody></table></div></section>'+
+  '<section class="card" style="flex:1 1 480px;min-width:0"><div><h2>整合資訊應用在門市</h2><p class="d">把分散的資料整合成門市看得懂的提示。</p></div>'+
+  info.map(function(i){return '<div style="display:flex;gap:14px;border:1px solid #E6EBF3;border-radius:12px;padding:16px">'+i[0]+'<div><div style="font-size:16px;font-weight:700">'+i[1]+'</div><div style="font-size:14px;color:#56627A;margin-top:4px">'+i[2]+'</div></div></div>'}).join('')+'</section></div></main>';
+}
+
+/* ---------- PRIVACY ---------- */
+function privacy(){
+  var defs=[['p1','個人化優惠推播','依你的購買習慣，推送合適的折扣與任務。'],['p2','商品與食譜推薦','在 App 首頁顯示你可能需要的商品。'],['p3','合作品牌廣告','允許在 App 版位顯示供應商廣告（僅用匿名受眾包）。'],['p4','店內導購地圖定位','進入門市時，才使用位置協助找到商品。'],['p5','電子報與活動通知','以簡訊或 Email 接收檔期資訊。']];
+  var terms=[['t1','我們蒐集什麼資料？','只蒐集提供服務所需的資料，例如會員基本資料、交易紀錄與 App 使用紀錄。未經你同意，不會蒐集精確位置。'],['t2','資料會給誰？','供應商不會取得可識別你身分的資料。廣告成效僅以彙總統計呈現，不含姓名、電話、帳號。'],['t3','我可以做什麼？','你可以隨時關閉個人化設定、查詢或下載資料、要求更正或刪除。我們將於 [處理天數] 個工作天內回覆。']];
+  var n=defs.filter(function(d){return S.on[d[0]]}).length;
+  var lv=n<=1?['高度保護','#1D6B3E']:n<=3?['平衡','#0A4DA2']:['完整個人化','#8A4B06'];
+  return '<main class="wrap"><div><div class="eyebrow">01 解決現有問題 · 加強個資保護</div><h1>會員隱私中心</h1><p class="sub">提升個資使用透明度及會員自主控制權。你的資料如何被使用，由你決定。</p></div>'+
+  '<div class="cols"><section style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:24px">'+
+  '<div class="card" style="gap:8px"><h2>會員自訂行銷設定</h2><p class="d" style="margin-bottom:8px">每一項都可以隨時開啟或關閉，關閉後立即生效。</p>'+
+  defs.map(function(d){var v=S.on[d[0]];return '<div class="pref"><div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:700">'+d[1]+'</div><div style="font-size:14px;color:#56627A;margin-top:4px;line-height:1.6">'+d[2]+'</div></div><div style="font-size:14px;font-weight:700;min-width:28px;color:#3B4863">'+(v?'開':'關')+'</div><button class="sw" type="button" role="switch" aria-checked="'+v+'" aria-label="'+d[1]+'" data-act="pref" data-arg="'+d[0]+'" style="background:'+(v?'#0A4DA2':'#6B768C')+'"><i style="left:'+(v?28:4)+'px"></i></button></div>'}).join('')+'</div>'+
+  '<div class="card"><h2>廣告採用匿名分析</h2><p class="d" style="margin:0">供應商看到的是「一群人」的趨勢，而不是「你這個人」。</p><div class="row"><div class="step"><div class="n">1. 你的消費資料</div><div class="t" style="font-size:14px">留在全聯，供應商無法取得姓名、電話、帳號。</div></div><div class="arrow" aria-hidden="true">→</div><div class="step"><div class="n">2. 去識別化、分群</div><div class="t" style="font-size:14px">只形成「愛喝無糖茶的族群」等受眾包。</div></div><div class="arrow" aria-hidden="true">→</div><div class="step hl"><div class="n">3. 供應商投放與看成效</div><div class="t" style="font-size:14px">只看到彙總數字；人數過少的群組不顯示。</div></div></div></div>'+
+  '<div class="card"><h2>最小化資料蒐集：我們用什麼、為什麼用</h2><div class="tbl"><table style="min-width:640px"><thead><tr><th>資料項目</th><th>使用目的</th><th>保存期間</th><th>是否可關閉</th></tr></thead><tbody><tr><th scope="row">購買紀錄</th><td>個人化優惠、補貨提醒</td><td>[保存期間待定]</td><td>可關閉</td></tr><tr><th scope="row">App 瀏覽行為</th><td>商品推薦</td><td>[保存期間待定]</td><td>可關閉</td></tr><tr><th scope="row">到店位置</th><td>導購地圖（僅在店內、使用時）</td><td>不留存</td><td>可關閉</td></tr><tr><th scope="row">支付與交易資料</th><td>完成付款、防盜刷</td><td>依法令規定</td><td>服務必要，不可關閉</td></tr></tbody></table></div></div>'+
+  '<div class="card"><h2>清楚定義使用條款</h2><p class="d" style="margin:0">用白話文取代冗長法律條文，重點先看，細節再展開。</p>'+
+  terms.map(function(t){var o=S.open[t[0]];return '<div style="border:1px solid #E6EBF3;border-radius:12px"><button class="acc" type="button" aria-expanded="'+!!o+'" data-act="term" data-arg="'+t[0]+'"><span>'+t[1]+'</span><span aria-hidden="true" style="font-size:20px;color:#0A4DA2">'+(o?'−':'+')+'</span></button>'+(o?'<div style="padding:0 18px 18px;font-size:15px;line-height:1.8;color:#3B4863">'+t[2]+'</div>':'')+'</div>'}).join('')+'</div></section>'+
+  '<aside style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:20px"><div class="card" style="padding:24px;gap:12px"><div class="muted" style="font-size:14px">你目前的隱私程度</div><div style="font-size:32px;font-weight:900;color:'+lv[1]+'">'+lv[0]+'</div><div style="font-size:14px;line-height:1.7;color:#3B4863">已開啟 '+n+' / 5 項個人化功能。開啟越多，優惠越貼近你；關閉也不影響一般購物與付款。</div></div>'+
+  '<div class="card" style="padding:24px;gap:12px"><h3 style="margin:0;font-size:18px;font-weight:900">你的資料權利</h3><p class="d" style="margin:0">依《個人資料保護法》，你得請求查詢或閱覽、製給複製本、補充或更正、停止蒐集處理利用、刪除。</p><button class="btn p" type="button">下載我的資料</button><button class="btn" type="button">申請刪除資料</button></div>'+
+  '<div style="background:#FFF8E6;border:1px solid #F1D48A;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:18px;font-weight:900">資料事故通知</h3><p style="margin:0;font-size:14px;line-height:1.7;color:#4A3A10">若個人資料遭竊取、竄改、毀損、滅失或洩漏，我們將依修正後個資法通知當事人，並依規定通報主管機關。</p></div></aside></div></main>';
+}
+
+/* ---------- RMN ---------- */
+var RD={r7:{imp:'86,400',ctr:'2.8%',buy:'1,320',roas:'4.1x',bars:[['App 首頁',520,100],['搜尋結果',410,79],['品牌專館',250,48],['店內價卡',140,27]]},
+ r30:{imp:'362,000',ctr:'3.1%',buy:'5,980',roas:'4.6x',bars:[['App 首頁',2300,100],['搜尋結果',1900,83],['品牌專館',1180,51],['店內價卡',600,26]]},
+ r90:{imp:'1,050,000',ctr:'3.0%',buy:'17,400',roas:'4.4x',bars:[['App 首頁',6700,100],['搜尋結果',5400,81],['品牌專館',3400,51],['店內價卡',1900,28]]}};
+var PL={
+ home:{n:'App 首頁橫幅',m:'cpc',p:6,ctr:0.012,tag:'廣告'},
+ search:{n:'商品搜尋結果頁',m:'cpc',p:4,ctr:0.025,tag:'贊助'},
+ brand:{n:'品牌專館',m:'cpc',p:5,ctr:0.018,tag:'廣告'},
+ shelf:{n:'店內電子價卡',m:'cpm',p:150,ctr:0,tag:'品牌贊助'}
+};
+var PLANS=[
+ {id:'p1',tag:'入門',name:'新手試投',price:'NT$0 月費',line:'最低儲值 NT$1,000・每日預算 NT$100 起',pts:['按點擊計費（CPC），底價 NT$3 起','版位：搜尋結果頁、App 首頁','基本成效報表'],min:1000,disc:1,allow:['search','home'],minTxt:'儲值 NT$1,000'},
+ {id:'p2',tag:'成長',name:'標準方案',price:'月預算 NT$20,000 起',line:'點擊單價享 9 折',pts:['再加品牌專館版位','匿名受眾包最多 3 組','完整成效報表與購買歸因'],min:20000,disc:0.9,allow:['search','home','brand'],minTxt:'月預算 NT$20,000'},
+ {id:'p3',tag:'品牌',name:'品牌專館方案',price:'月預算 NT$100,000 起',line:'點擊單價享 85 折',pts:['含店內電子價卡促銷標示（每千次曝光 NT$150）','搜尋品牌字優先露出','專屬顧問與月報'],min:100000,disc:0.85,allow:['search','home','brand','shelf'],minTxt:'月預算 NT$100,000'}
+];
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function ex(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function curPlan(){return PLANS.filter(function(x){return x.id===S.plan})[0]}
+function est(){
+  var f=S.f,pl=PL[f.place],plan=curPlan(),total=f.budget*f.days,unit=pl.p*plan.disc,imp,clk;
+  if(pl.m==='cpc'){clk=total/unit;imp=clk/pl.ctr}else{imp=total/unit*1000;clk=null}
+  return {total:total,unit:unit,imp:imp,clk:clk,plan:plan,pl:pl};
+}
+function checks(){
+  var f=S.f,e=est(),monthly=f.budget*30,ok=monthly>=e.plan.min,pOk=f.price>0&&f.price<f.orig;
+  return [
+   [true,'廣告將明確標示「'+e.pl.tag+'」'],
+   [true,'僅投放給已開啟「合作品牌廣告」的會員（見會員隱私中心）'],
+   [true,'使用匿名受眾包，供應商看不到任何個人資料'],
+   [pOk,pOk?'活動價於上架前自動與 POS、電子價卡比對，避免標價不一致':'活動價須大於 0 且低於原價'],
+   [ok,ok?'每日預算符合「'+e.plan.name+'」門檻':'每日預算換算月預算約 NT$'+fmt(monthly)+'，低於此方案門檻（'+e.plan.minTxt+'）']
+  ];
+}
+function bottle(){return '<svg aria-hidden="true" width="56" height="104" viewBox="0 0 64 120" style="flex:none"><rect x="24" y="2" width="16" height="12" rx="3" fill="#13233F"/><path d="M22 14h20l6 18v74a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8V32z" fill="#7BC096"/><rect x="18" y="52" width="28" height="36" rx="3" fill="#fff"/></svg>'}
+function adtag(t){return '<span style="font-size:11px;background:#fff;border:1px solid #B9C4D6;border-radius:4px;padding:1px 6px;color:#3B4863;white-space:nowrap">'+t+'</span>'}
+function phCard(){return '<div style="border:1px solid #E6EBF3;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px"><div style="height:56px;border-radius:6px;background:#EEF1F6"></div><div style="height:8px;border-radius:4px;background:#E6EBF3;width:80%"></div><div style="height:8px;border-radius:4px;background:#E6EBF3;width:40%"></div></div>'}
+function pv(){
+  var f=S.f,P=ex(f.product),H=ex(f.headline),B='[品牌名稱]',pr='$'+fmt(f.price),og='$'+fmt(f.orig),cta=ex(f.cta),t=PL[f.place].tag,h='';
+  if(f.place==='home'){
+    h='<div class="ph-hd">會員 App 首頁（示意）</div><div class="ph-sr">搜尋商品</div>'+
+    '<div style="position:relative;background:#EAF4EC;border-radius:12px;padding:14px;display:flex;gap:8px;align-items:center"><div style="position:absolute;top:8px;right:8px">'+adtag(t)+'</div><div style="flex:1;min-width:0;padding-top:14px"><div style="font-size:12px;color:#56627A">'+B+'</div><div style="font-size:16px;font-weight:900;line-height:1.35;margin:2px 0 6px;word-break:break-word">'+H+'</div><div><b style="font-size:22px;color:#B45309">'+pr+'</b> <s style="font-size:12px;color:#56627A">'+og+'</s></div><div style="display:inline-block;margin-top:8px;background:#0A4DA2;color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:8px">'+cta+'</div></div>'+bottle()+'</div>'+
+    '<div style="font-size:13px;font-weight:700;margin:14px 0 8px">為你推薦</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+phCard()+phCard()+'</div>';
+  }else if(f.place==='search'){
+    h='<div class="ph-hd">搜尋結果（示意）</div><div class="ph-sr" style="color:#13233F">'+P+'</div>'+
+    '<div style="border:1px solid #0A4DA2;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center;background:#F2F6FC"><div style="width:72px;height:92px;border-radius:8px;background:#EAF4EC;display:flex;align-items:center;justify-content:center;flex:none">'+bottle()+'</div><div style="flex:1;min-width:0"><div style="margin-bottom:4px">'+adtag(t)+'</div><div style="font-size:14px;font-weight:700;line-height:1.4;word-break:break-word">'+P+'</div><div style="font-size:12px;color:#56627A;margin-top:2px;word-break:break-word">'+H+'</div><div style="margin-top:6px"><b style="font-size:18px;color:#B45309">'+pr+'</b> <s style="font-size:12px;color:#56627A">'+og+'</s></div><div style="display:inline-block;margin-top:6px;background:#0A4DA2;color:#fff;font-weight:700;font-size:12px;padding:6px 12px;border-radius:8px">'+cta+'</div></div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><div style="display:flex;gap:10px;border:1px solid #E6EBF3;border-radius:12px;padding:10px"><div style="width:72px;height:60px;border-radius:8px;background:#EEF1F6;flex:none"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center"><div style="height:8px;border-radius:4px;background:#E6EBF3"></div><div style="height:8px;border-radius:4px;background:#E6EBF3;width:50%"></div></div></div><div style="display:flex;gap:10px;border:1px solid #E6EBF3;border-radius:12px;padding:10px"><div style="width:72px;height:60px;border-radius:8px;background:#EEF1F6;flex:none"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center"><div style="height:8px;border-radius:4px;background:#E6EBF3"></div><div style="height:8px;border-radius:4px;background:#E6EBF3;width:50%"></div></div></div></div>';
+  }else if(f.place==='brand'){
+    h='<div class="ph-hd">品牌專館（示意）</div>'+
+    '<div style="background:#EAF4EC;border-radius:12px;padding:14px;display:flex;gap:8px;align-items:center;position:relative"><div style="position:absolute;top:8px;right:8px">'+adtag(t)+'</div><div style="flex:1;min-width:0;padding-top:12px"><div style="font-size:15px;font-weight:900;word-break:break-word">'+B+' 品牌專館</div><div style="font-size:13px;margin-top:4px;line-height:1.5;word-break:break-word">'+H+'</div></div>'+bottle()+'</div>'+
+    '<div style="font-size:13px;font-weight:700;margin:14px 0 8px">專館商品</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="border:1px solid #0A4DA2;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:4px;background:#F2F6FC"><div style="height:56px;border-radius:6px;background:#EAF4EC;display:flex;align-items:center;justify-content:center;overflow:hidden"><div style="transform:scale(.5)">'+bottle()+'</div></div><div style="font-size:12px;font-weight:700;word-break:break-word">'+P+'</div><div><b style="color:#B45309">'+pr+'</b> <s style="font-size:11px;color:#56627A">'+og+'</s></div></div>'+phCard()+phCard()+phCard()+'</div>';
+  }else{
+    return '<div style="width:100%;max-width:320px"><div style="font-size:12px;color:#56627A;margin-bottom:8px">貨架上的電子價卡（黑白電子紙示意）</div>'+
+    '<div style="background:#C9CED8;border-radius:6px 6px 0 0;padding:14px 12px 0"><div style="background:#F4F3EE;border:2px solid #13233F;border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:6px;color:#13233F"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="font-size:16px;font-weight:900;line-height:1.3;word-break:break-word">'+P+'</div><span style="font-size:11px;font-weight:700;border:1.5px solid #13233F;padding:1px 6px;white-space:nowrap">'+t+'</span></div><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:44px;line-height:1">'+pr+'</b><s style="font-size:14px">原價 '+og+'</s></div><div style="font-size:12px;border-top:1.5px solid #13233F;padding-top:6px;word-break:break-word">'+B+'｜'+H+'</div></div></div><div style="height:10px;background:#8A93A5;border-radius:0 0 6px 6px"></div>'+
+    '<div style="font-size:12px;color:#56627A;margin-top:10px;line-height:1.6">價卡上的促銷價由系統與 POS 同步，供應商無法單獨改價。</div></div>';
+  }
+  return '<div class="phone">'+h+'</div>';
+}
+function estHtml(){
+  var e=est(),f=S.f,cpc=e.pl.m==='cpc';
+  var row=function(a,b,c){return '<div class="kpi" style="padding:14px"><div class="l" style="font-size:13px">'+a+'</div><div class="v" style="font-size:22px">'+b+(c?' <small>'+c+'</small>':'')+'</div></div>'};
+  return '<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">'+
+   row('總預算','NT$'+fmt(e.total),'/ '+f.days+' 天')+
+   row('預估曝光',fmt(e.imp),'次')+
+   (cpc?row('預估點擊',fmt(e.clk),'次'):row('預估點擊','—','實體價卡不計'))+
+   (cpc?row('平均點擊單價','NT$'+e.unit.toFixed(1),'（'+e.plan.name+'）'):row('每千次曝光','NT$'+fmt(e.unit),''))+'</div>'+
+   '<div class="muted" style="font-size:12px;margin-top:8px;line-height:1.6">估算假設：'+(cpc?e.pl.n+'平均點擊率 '+(e.pl.ctr*100).toFixed(1)+'%、基準單次點擊 NT$'+e.pl.p:'每千次曝光基準 NT$'+e.pl.p)+'，實際依競價與庫存浮動。</div>';
+}
+function chkHtml(){
+  return '<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">'+checks().map(function(c){return '<li style="display:flex;gap:10px;font-size:14px;line-height:1.6;color:'+(c[0]?'#13233F':'#A61B1B')+'"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:'+(c[0]?'#1D6B3E':'#A61B1B')+';color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900">'+(c[0]?'✓':'!')+'</span><span>'+(c[0]?'':'<b>需調整：</b>')+c[1]+'</span></li>'}).join('')+'</ul>';
+}
+function updRMN(){
+  var a=document.getElementById('pvbox'),b=document.getElementById('estbox'),c=document.getElementById('chkbox');
+  if(a)a.innerHTML=pv();if(b)b.innerHTML=estHtml();if(c)c.innerHTML=chkHtml();
+}
+function rmn(){
+  var plan=curPlan(),f=S.f;
+  var rg=[['r7','近 7 天'],['r30','近 30 天'],['r90','近 90 天']];
+  var d=RD[S.range];
+  var fld=function(k,label,extra){return '<label class="f">'+label+'<input class="fld" data-f="'+k+'" '+extra+' value="'+ex(f[k])+'"></label>'};
+  var sel=function(k,label,opts){return '<label class="f">'+label+'<select class="fld" data-f="'+k+'">'+opts.map(function(o){return '<option'+(String(f[k])===String(o[0])?' selected':'')+' value="'+ex(o[0])+'">'+o[1]+'</option>'}).join('')+'</select></label>'};
+  var allOk=checks().every(function(c){return c[0]});
+  var stages=['草稿','送審','審核通過','開始投放'];
+  var stage=S.sub?1:0;
+  return '<main class="wrap"><div><div class="eyebrow">02 嘗試突破瓶頸 · 降低中小型供應商參與 RMN 的門檻</div><h1>供應商自助廣告平台</h1><p class="sub">讓不同規模的供應商皆有機會參與 RMN：自己建立活動、選擇適合的方案、用數據檢視成效。</p></div>'+
+  '<section class="card"><div><h2>新增不同價格之方案</h2><p class="d">從小額試投開始，不需要與業務洽談；預算成長後再升級方案。</p></div><div class="grid g250">'+
+  PLANS.map(function(p){var s=S.plan===p.id;return '<div class="plan'+(s?' sel':'')+'"><div style="font-size:13px;font-weight:700;color:#0A4DA2">'+p.tag+'</div><div style="font-size:24px;font-weight:900">'+p.name+'</div><div><div style="font-size:20px;font-weight:900">'+p.price+'</div><div style="font-size:13px;color:#56627A;margin-top:2px">'+p.line+'</div></div><ul style="margin:0;padding-left:18px;font-size:14px;color:#3B4863;line-height:1.8">'+p.pts.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button class="btn'+(s?' p':'')+'" data-act="plan" data-arg="'+p.id+'" style="margin-top:auto" aria-pressed="'+s+'">'+(s?'已選擇此方案':'選擇此方案')+'</button></div>'}).join('')+'</div>'+
+  '<div class="note"><b>價位說明（提案假設）：</b>全聯尚未公布 RMN 報價，以上為本提案設定之示意價位。設計參考業界常見做法：自助競價、按點擊計費、小額即可開始；食品雜貨類的點擊單價通常低於 3C、家電等品類；並以預算承諾換取較低單價。</div></section>'+
+  '<section class="card"><div><h2>自助式廣告管理</h2><p class="d">填寫內容，右側即時預覽廣告在不同版位的樣子，並試算預算效益。目前方案：<b>'+plan.name+'</b></p></div>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:32px"><div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px">'+
+  fld('name','活動名稱（內部使用）','type="text" maxlength="30"')+fld('product','商品名稱','type="text" maxlength="24"')+fld('headline','廣告標題','type="text" maxlength="30"')+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+fld('orig','原價（元）','type="number" min="1" step="1"')+fld('price','活動價（元）','type="number" min="1" step="1"')+'</div>'+
+  sel('cta','行動按鈕文字',[['立即選購','立即選購'],['加入購物車','加入購物車'],['查看優惠','查看優惠'],['搶先預購','搶先預購']])+
+  sel('aud','目標受眾（匿名受眾包）',[['經常購買飲料的族群','經常購買飲料的族群'],['注重健康、低糖的族群','注重健康、低糖的族群'],['家庭採買族群','家庭採買族群'],['近 90 天未購買本品牌的族群','近 90 天未購買本品牌的族群']])+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+fld('budget','每日預算（元）','type="number" min="100" step="100"')+sel('days','投放天數',[[7,'7 天'],[14,'14 天'],[30,'30 天']])+'</div></div>'+
+  '<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px"><div role="group" aria-label="預覽版位" style="display:flex;flex-wrap:wrap;gap:8px">'+
+  Object.keys(PL).map(function(k){var ok=plan.allow.indexOf(k)>=0,on=f.place===k;return '<button class="btn'+(on?' p':'')+'" '+(ok?'data-act="place" data-arg="'+k+'" aria-pressed="'+on+'"':'disabled aria-disabled="true"')+' style="font-size:14px;padding:0 12px'+(ok?'':';opacity:.55;cursor:not-allowed')+'">'+PL[k].n+(ok?'':'（需升級）')+'</button>'}).join('')+'</div>'+
+  '<div id="pvbox" style="background:#F4F6FA;border:1px solid #DCE3EE;border-radius:14px;padding:20px;display:flex;justify-content:center">'+pv()+'</div></div></div>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:24px"><div style="flex:1 1 340px;min-width:0"><h3 style="margin:0 0 10px;font-size:17px;font-weight:900">預算試算（模擬）</h3><div id="estbox">'+estHtml()+'</div></div><div style="flex:1 1 340px;min-width:0"><h3 style="margin:0 0 10px;font-size:17px;font-weight:900">上架前檢查</h3><div id="chkbox">'+chkHtml()+'</div></div></div>'+
+  '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;border-top:1px solid #E6EBF3;padding-top:20px"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 300px">'+stages.map(function(s,i){var dn=i<stage,cur=i===stage;return (i?'<span aria-hidden="true" style="color:#9AA6BC">→</span>':'')+'<span class="chip" style="background:'+(dn?'#E7F4EC':cur?'#0A4DA2':'#F4F6FA')+';color:'+(dn?'#1D6B3E':cur?'#fff':'#56627A')+'">'+s+'</span>'}).join('')+'</div>'+
+  (S.sub?'<div role="status" style="font-size:14px;color:#1D6B3E;font-weight:700">已送審，預計 1 個工作天內回覆（示意，未實際投放）</div><button class="btn" data-act="withdraw">撤回並修改</button>':'<button class="btn p" data-act="sub">送出審核</button>')+'</div></section>'+
+  '<section class="card"><div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px"><div><h2>使用數據檢視廣告成效</h2><p class="d">從曝光到實際購買，一頁看完。數字為示意資料。</p></div><div role="group" aria-label="時間範圍" style="display:flex;gap:8px">'+
+  rg.map(function(r){return '<button class="btn'+(S.range===r[0]?' p':'')+'" data-act="range" data-arg="'+r[0]+'" aria-pressed="'+(S.range===r[0])+'">'+r[1]+'</button>'}).join('')+'</div></div>'+
+  '<div class="grid g220"><div class="kpi"><div class="l">曝光次數</div><div class="v">'+d.imp+'</div></div><div class="kpi"><div class="l">點擊率</div><div class="v">'+d.ctr+'</div></div><div class="kpi"><div class="l">廣告後購買筆數</div><div class="v">'+d.buy+'</div></div><div class="kpi"><div class="l">廣告投資報酬率（ROAS）</div><div class="v" style="color:#1D6B3E">'+d.roas+'</div></div></div>'+
+  '<div><div class="muted" style="font-size:14px;font-weight:700;margin-bottom:10px">各版位購買筆數（示意）</div><div style="display:flex;flex-direction:column;gap:10px">'+d.bars.map(function(b){return '<div class="bar"><div class="n">'+b[0]+'</div><div class="tr"><div style="width:'+b[2]+'%"></div></div><div class="v">'+b[1]+'</div></div>'}).join('')+'</div></div>'+
+  '<div class="note">所有成效皆為彙總數據，不含個別會員資料；人數過少的分群不顯示，以避免回推個人。</div></section></main>';
+}
+
+/* ---------- AGENT ---------- */
+var L={
+ zh:{label:'國語',greet:'早安，今天的第一項任務',title:'補貨：牛奶 936ml',desc:'請依照步驟完成。',steps:['到倉庫取 24 瓶牛奶','推車到冷藏區 B3','先放新貨在後面，舊貨移到前面','用掃描槍確認數量'],done:'完成',speak:'再聽一次',reset:'從頭開始'},
+ tw:{label:'台語',greet:'早，今仔日第一項工作',title:'補貨：牛奶 936ml',desc:'照步驟做就會使得。',steps:['去倉庫提 24 罐牛奶','用車仔推去冷藏區 B3','新貨囥後壁，舊貨徙到頭前','用掃描槍確認數量'],done:'做好',speak:'閣聽一擺',reset:'重頭來'},
+ en:{label:'English',greet:'Good morning. Your first task today',title:'Restock: Milk 936ml',desc:'Please follow the steps below.',steps:['Get 24 bottles from the storeroom','Push the cart to Chilled B3','Put new stock at the back, old stock in front','Scan to confirm the count'],done:'Done',speak:'Listen again',reset:'Start over'},
+ vi:{label:'Tiếng Việt',greet:'Chào buổi sáng. Việc đầu tiên hôm nay',title:'Xếp hàng: Sữa 936ml',desc:'Hãy làm theo từng bước.',steps:['Lấy 24 chai sữa trong kho','Đẩy xe đến quầy lạnh B3','Hàng mới để phía sau, hàng cũ lên trước','Quét mã để kiểm tra số lượng'],done:'Xong',speak:'Nghe lại',reset:'Làm lại'},
+ id:{label:'Bahasa Indonesia',greet:'Selamat pagi. Tugas pertama hari ini',title:'Isi ulang: Susu 936ml',desc:'Ikuti langkah-langkah berikut.',steps:['Ambil 24 botol dari gudang','Dorong troli ke rak dingin B3','Stok baru di belakang, stok lama di depan','Pindai untuk memastikan jumlah'],done:'Selesai',speak:'Dengar lagi',reset:'Mulai ulang'}
+};
+var FS={m:{sm:16,md:18,lg:26},l:{sm:20,md:24,lg:34},xl:{sm:26,md:32,lg:44}};
+var SZ={m:'標準',l:'大',xl:'超大'};
+function agent(){
+  var c=L[S.lang],f=FS[S.size];
+  var pill=function(act,arg,label,on){return '<button class="btn'+(on?' p':'')+'" data-act="'+act+'" data-arg="'+arg+'" aria-pressed="'+on+'">'+label+'</button>'};
+  var modes=[['voice','語音說話'],['tap','點選按鈕'],['icon','圖示導引']];
+  return '<main class="wrap"><div><div class="eyebrow">03 增加全新功能 · IN-STORE AGENT</div><h1>門市 AI 助理</h1><p class="sub">降低資訊處理、記憶及操作負擔，改善不同年齡層和不同國籍的員工使用體驗。下方可即時切換設定，預覽效果。</p></div>'+
+  '<div class="cols"><section class="card" style="flex:1 1 340px;min-width:0;gap:24px"><h2>使用設定</h2>'+
+  '<div role="group" aria-label="語言與語音" style="display:flex;flex-direction:column;gap:10px"><div style="font-size:16px;font-weight:700">多種語音</div><div class="row" style="gap:8px">'+Object.keys(L).map(function(k){return pill('lang',k,L[k].label,S.lang===k)}).join('')+'</div></div>'+
+  '<div role="group" aria-label="字體大小" style="display:flex;flex-direction:column;gap:10px"><div style="font-size:16px;font-weight:700">超大字體選項</div><div class="row" style="gap:8px">'+['m','l','xl'].map(function(k){return pill('size',k,SZ[k],S.size===k)}).join('')+'</div></div>'+
+  '<div role="group" aria-label="互動方式" style="display:flex;flex-direction:column;gap:10px"><div style="font-size:16px;font-weight:700">互動設計</div><div class="row" style="gap:8px">'+modes.map(function(m){return pill('mode',m[0],m[1],S.mode===m[0])}).join('')+'</div><div class="muted" style="font-size:14px;line-height:1.7">語音說話、點選按鈕或圖示操作，不必記憶複雜流程。</div></div>'+
+  '<div class="note">設定綁定員工個人帳號，換班或共用裝置時自動切換。</div></section>'+
+  '<section style="flex:999 1 540px;min-width:0;display:flex;flex-direction:column;gap:24px"><div style="background:#13233F;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><div style="color:#fff;font-size:15px;font-weight:700">門市手持裝置預覽</div><div style="color:#C9D3E6;font-size:14px">語音：'+c.label+'　字體：'+SZ[S.size]+'</div></div>'+
+  '<div style="background:#fff;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:16px"><div style="display:flex;align-items:center;gap:12px"><div style="width:48px;height:48px;border-radius:50%;background:#0A4DA2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900">AI</div><div style="font-size:'+f.sm+'px;color:#56627A">'+c.greet+'</div></div>'+
+  '<div style="font-size:'+f.lg+'px;font-weight:900;line-height:1.4">'+(S.step>=4?'✓ ':'')+c.title+'</div><div style="font-size:'+f.md+'px;color:#3B4863;line-height:1.7">'+c.desc+'</div><div style="display:flex;flex-direction:column;gap:10px">'+
+  c.steps.map(function(t,i){var dn=i<S.step,cur=i===S.step;return '<div style="display:flex;align-items:center;gap:14px;border:2px solid '+(cur?'#0A4DA2':'#E6EBF3')+';background:'+(cur?'#F2F6FA':dn?'#F4F6FA':'#fff')+';border-radius:12px;padding:14px 16px;flex-wrap:wrap"><div style="width:40px;height:40px;flex:none;border-radius:50%;background:'+(dn?'#1D6B3E':cur?'#0A4DA2':'#6B768C')+';color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px">'+(dn?'✓':i+1)+'</div><div style="flex:1;min-width:140px;font-size:'+f.md+'px;font-weight:700">'+t+'</div>'+(cur?'<button class="btn p" data-act="next" style="font-size:'+f.sm+'px;min-height:52px">'+c.done+'</button>':'')+'</div>'}).join('')+'</div>'+
+  '<div class="row" style="gap:10px"><button class="btn" type="button" style="font-size:'+f.sm+'px;min-height:52px">🔊 '+c.speak+'</button><button class="btn" data-act="reset" style="font-size:'+f.sm+'px;min-height:52px">'+c.reset+'</button></div></div></div>'+
+  '<div class="card"><h2>清楚的操作 SOP</h2><p class="d" style="margin:0">每項工作都拆成「一次只做一件事」的步驟，附圖示與語音，完成才進入下一步。</p><div class="grid g220"><div class="step"><div class="tt" style="font-weight:700;font-size:16px">一次一步</div><div class="t muted" style="font-size:14px">畫面只顯示目前該做的步驟。</div></div><div class="step"><div style="font-weight:700;font-size:16px">圖示加文字</div><div class="t muted" style="font-size:14px">減少語言與閱讀的落差。</div></div><div class="step"><div style="font-weight:700;font-size:16px">可隨時重聽</div><div class="t muted" style="font-size:14px">不必記住前面說了什麼。</div></div><div class="step"><div style="font-weight:700;font-size:16px">出錯可退回</div><div class="t muted" style="font-size:14px">操作錯誤時一鍵回上一步。</div></div></div></div></section></div></main>';
+}
+
+/* ---------- actions & routing ---------- */
+var A={
+ done:function(k){S.done[k]=!S.done[k]},
+ approve:function(k){S.approved[k]=true},
+ pref:function(k){S.on[k]=!S.on[k]},
+ term:function(k){S.open[k]=!S.open[k]},
+ plan:function(k){S.plan=k;S.sub=false;var pl=PLANS.filter(function(x){return x.id===k})[0];if(pl.allow.indexOf(S.f.place)<0)S.f.place='search'},
+ place:function(k){S.f.place=k;updRMN();document.querySelectorAll('[data-act=place]').forEach(function(b){var on=b.dataset.arg===k;b.classList.toggle('p',on);b.setAttribute('aria-pressed',on)});return true},
+ sub:function(){S.sub=true},
+ withdraw:function(){S.sub=false},
+ range:function(k){S.range=k},
+ lang:function(k){S.lang=k;S.step=0},
+ size:function(k){S.size=k},
+ mode:function(k){S.mode=k},
+ next:function(){S.step++},
+ reset:function(){S.step=0}
+};
+var P={home:home,store:store,privacy:privacy,rmn:rmn,agent:agent};
+var app=document.getElementById('app');
+function render(keepScroll){
+  var p=(location.hash||'#home').slice(1);if(!P[p])p='home';
+  var y=window.scrollY;
+  app.innerHTML=header(p)+P[p]()+FOOT;
+  document.title=(NAV.filter(function(n){return n[0]===p})[0][1])+'｜全聯 AI 系統概念模型';
+  window.scrollTo(0,keepScroll?y:0);
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');if(!t)return;
+  var skip=A[t.dataset.act](t.dataset.arg);
+  if(!skip)render(true);
+});
+document.addEventListener('input',function(e){var t=e.target;if(!t.dataset||!t.dataset.f)return;var k=t.dataset.f;S.f[k]=(t.type==='number'||k==='days')?(Number(t.value)||0):t.value;if(S.sub){S.sub=false;render(true);var el=document.querySelector('[data-f='+k+']');if(el){el.focus()}return}updRMN()});
+window.addEventListener('hashchange',function(){render(false)});
+render(false);
+})();
+</script>
+</body>
+</html>
